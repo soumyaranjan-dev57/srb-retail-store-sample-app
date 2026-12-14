@@ -20,9 +20,7 @@ resource "helm_release" "argocd" {
   namespace        = var.argocd_namespace
   create_namespace = true
 
-  repository = "https://argoproj.github.io/argo-helm"
-  chart      = "argo-cd"
-  version    = var.argocd_chart_version
+  chart = "${path.module}/argo-cd-5.51.6.tgz"
 
   # ArgoCD configuration values
   values = [

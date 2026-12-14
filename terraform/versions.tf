@@ -8,7 +8,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.0"
+      version = ">= 5.95.0, < 6.0.0"
     }
     helm = {
       source  = "hashicorp/helm"
@@ -38,10 +38,11 @@ provider "aws" {
 }
 
 provider "helm" {
-  kubernetes {
+  kubernetes = {
     host                   = module.retail_app_eks.cluster_endpoint
     cluster_ca_certificate = base64decode(module.retail_app_eks.cluster_certificate_authority_data)
-    exec {
+
+    exec = {
       api_version = "client.authentication.k8s.io/v1beta1"
       command     = "aws"
       args        = ["eks", "get-token", "--cluster-name", module.retail_app_eks.cluster_name]

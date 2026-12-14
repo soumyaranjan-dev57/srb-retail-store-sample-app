@@ -5,13 +5,13 @@
 variable "aws_region" {
   description = "AWS region where resources will be created"
   type        = string
-  default     = "us-west-2"
+  default     = "ap-south-1"
 }
 
 variable "cluster_name" {
   description = "Name of the EKS cluster"
   type        = string
-  default     = "retail-store"
+  default     = "srb-retail-store"
 }
 
 variable "environment" {

@@ -29,9 +29,9 @@ locals {
   # Common tags applied to all resources
   common_tags = {
     Environment   = var.environment
-    Project       = "retail-store"
+    Project       = "srb-retail-store"
     ManagedBy     = "terraform"
-    CreatedBy     = "TrainWithShubhamCommunity"
+    CreatedBy     = "PracticeWithSoumya"
     Owner         = data.aws_caller_identity.current.user_id
     CreatedDate   = formatdate("YYYY-MM-DD", timestamp())
   }

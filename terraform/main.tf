@@ -8,7 +8,7 @@
 
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.0"
+  version = "5.21.0"
 
   name = "${var.cluster_name}-vpc"
   cidr = var.vpc_cidr
@@ -49,7 +49,8 @@ module "vpc" {
 
 module "retail_app_eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "~> 20.31"
+  version = "20.33.1"
+
 
   # Basic cluster configuration
   cluster_name    = local.cluster_name

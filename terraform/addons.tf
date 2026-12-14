@@ -25,9 +25,13 @@ module "eks_addons" {
   # NGINX INGRESS CONTROLLER - Load Balancing and Routing
   # =============================================================================
   enable_ingress_nginx = true
-  ingress_nginx = {
+    ingress_nginx = {
     most_recent = true
     namespace   = "ingress-nginx"
+
+    chart         = "${path.module}/ingress-nginx-4.12.1.tgz"
+    chart_version = null
+    repository    = null
     
     # Basic configuration
     set = [
